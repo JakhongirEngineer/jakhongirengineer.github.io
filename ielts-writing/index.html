@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>YouWrite — IELTS Writing Prep for Task 1 &amp; Task 2</title>
-    <meta name="description" content="YouWrite is a complete IELTS Writing course for Task 1 and Task 2: lessons read aloud, 3,000+ drills that explain every answer, 300 exam questions, Band 9 sample essays and a red-pen essay check. For iPhone and Android.">
+    <meta name="description" content="YouWrite is a complete IELTS Writing course for Task 1 and Task 2: lessons read aloud, 3,000+ drills that explain every answer, 300 exam questions, Band 9 sample essays and a red-pen essay check. For iPhone, iPad, Mac with Apple silicon, and Android.">
     <meta name="theme-color" content="#BCD2F2">
     <meta name="apple-itunes-app" content="app-id=6822849987">
     <link rel="canonical" href="https://principiaforge.com/ielts-writing/">
@@ -19,6 +19,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+    <script>
+        // The visitor's store, set before the first paint so no badge flashes: a phone or tablet sees its own store's badge, and a
+        // computer, or anything this can't tell, sees both (a Mac too: a Mac with Apple silicon runs the iPad app). An iPad's Safari
+        // sends a Mac's user agent and a large Android tablet's Chrome a Linux one; a touch screen tells them apart. The same script
+        // as the home page and /youspeak/.
+        (function (root, ua) {
+            var touch = navigator.maxTouchPoints > 1;
+            var store = /Android/i.test(ua) || (/\bLinux\b/.test(ua) && touch) ? 'play'
+                : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch) ? 'apple'
+                : !/Macintosh|Mobi/.test(ua) ? 'computer' : '';
+            if (store) root.className += ' store-' + store;
+        })(document.documentElement, navigator.userAgent);
+    </script>
     <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -40,8 +53,8 @@
                 <h1>Train the skills that <em>raise your band.</em></h1>
                 <p class="lede">A complete IELTS Writing course in your pocket: lessons read aloud, drills that explain every answer, Band 9 sample essays and an exam-style writing studio. When you want a grade, YouWrite hands your essay to the AI you already use.</p>
                 <div class="badges">
-                    <a href="https://apps.apple.com/app/id6822849987" target="_blank" rel="noopener"><img src="assets/badge-app-store.svg" alt="Download on the App Store" width="156" height="52"></a>
-                    <a href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltswriting" target="_blank" rel="noopener"><img src="assets/badge-google-play.png" alt="Get it on Google Play" width="175" height="52"></a>
+                    <a class="get-apple" href="https://apps.apple.com/app/id6822849987" target="_blank" rel="noopener"><img src="assets/badge-app-store.svg" alt="Download on the App Store" width="156" height="52"></a>
+                    <a class="get-play" href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltswriting" target="_blank" rel="noopener"><img src="assets/badge-google-play.png" alt="Get it on Google Play" width="175" height="52"></a>
                 </div>
                 <p class="hero-note">For Academic and General Training. On iPhone, iPad, Mac and Android.</p>
             </div>
