@@ -3,15 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Principia Forge — YouSpeak, YouWrite, YouScore and YouPlan</title>
-    <meta name="description" content="Principia Forge makes YouSpeak and YouWrite for IELTS Speaking and Writing practice, the YouScore IELTS band calculator, and the YouPlan focus timer.">
+    <title>Principia Forge — YouSpeak and YouWrite, apps for IELTS Speaking and Writing</title>
+    <meta name="description" content="Principia Forge makes YouSpeak and YouWrite, apps for IELTS Speaking and Writing practice on iPhone, iPad, Mac with Apple silicon, and Android, plus the YouScore band calculator and the YouPlan focus timer.">
     <link rel="canonical" href="https://principiaforge.com/">
     <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#14130F" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://principiaforge.com/">
     <meta property="og:title" content="Principia Forge">
-    <meta property="og:description" content="Apps that respect your time: YouSpeak and YouWrite for IELTS practice, YouScore and YouPlan.">
+    <meta property="og:description" content="YouSpeak and YouWrite: IELTS Speaking and Writing practice for iPhone, iPad, Mac with Apple silicon, and Android.">
+    <script>
+        // The visitor's store, set before the first paint so no badge flashes: a phone or tablet sees its own store's badge, and a
+        // computer, or anything this can't tell, sees both (a Mac too: a Mac with Apple silicon runs the iPad apps). An iPad's Safari
+        // sends a Mac's user agent and a large Android tablet's Chrome a Linux one; a touch screen tells them apart. The same script
+        // as /youspeak/ and /ielts-writing/.
+        (function (root, ua) {
+            var touch = navigator.maxTouchPoints > 1;
+            var store = /Android/i.test(ua) || (/\bLinux\b/.test(ua) && touch) ? 'play'
+                : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch) ? 'apple'
+                : !/Macintosh|Mobi/.test(ua) ? 'computer' : '';
+            if (store) root.className += ' store-' + store;
+        })(document.documentElement, navigator.userAgent);
+    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -22,86 +35,109 @@
             --line: #E4E0D6;
             --focus: #1E6FD6;
             --speak: #16874D;
-            --speak-edge: #0D5C34;
-            --write: #BCD2F2;
-            --write-ink: #13243F;
+            --speak-text: #127A44;
+            --write: #2B58CC;
+            --write-text: #2B58CC;
             --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
         @media (prefers-color-scheme: dark) {
-            :root { --paper: #14130F; --card: #1E1C18; --ink: #F3F0E8; --ink-soft: #B5AFA3; --line: #34312A; --focus: #8AB8FF; --write: #1F2D45; --write-ink: #DCE6F7; }
+            :root {
+                --paper: #14130F; --card: #1E1C18; --ink: #F3F0E8; --ink-soft: #B5AFA3; --line: #34312A; --focus: #8AB8FF;
+                --speak-text: #6FD39B; --write-text: #9DB7FF;
+            }
         }
         *, *::before, *::after { box-sizing: border-box; }
         html { -webkit-text-size-adjust: 100%; }
         body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); }
         img { display: block; max-width: 100%; }
         a { color: inherit; text-underline-offset: 3px; }
-        a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+        a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        /* the stores: each phone sees its own, a computer both (the script above); the App Store's badge first, the same height */
+        .store-apple .get-play, .store-play .get-apple { display: none; }
+        .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 26px 0 0; }
+        .stores a { display: block; border-radius: 9px; }
+        .stores img { height: 52px; width: auto; }
 
         header { padding: max(22px, env(safe-area-inset-top)) 0 0; }
-        header .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-        .name { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
-        header nav a { color: var(--ink-soft); font-weight: 600; font-size: 15px; text-decoration: none; }
+        header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .name { font-weight: 750; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
+        header nav { display: flex; gap: 22px; }
+        header nav a { color: var(--ink-soft); font-weight: 600; font-size: 15px; text-decoration: none; padding: 6px 0; }
         header nav a:hover { color: var(--ink); }
 
-        .intro { padding: 72px 0 48px; }
-        .intro h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 750; margin: 0 0 20px; max-width: 12ch; }
-        .intro p { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-soft); margin: 0; max-width: 34em; }
+        .intro { padding: 64px 0 44px; }
+        .intro h1 { font-size: clamp(40px, 6.6vw, 74px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 780; margin: 0 0 20px; max-width: 14ch; }
+        .intro h1 .sp { color: var(--speak-text); }
+        .intro h1 .wr { color: var(--write-text); }
+        .intro p { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-soft); margin: 0; max-width: 33em; }
 
-        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-        .lead-apps { display: grid; gap: 20px; margin-bottom: 20px; }
-        .app { border-radius: 28px; overflow: hidden; position: relative; }
-        .app h2 { font-size: 34px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; font-weight: 750; }
-        .app .what { font-size: 19px; line-height: 1.45; margin: 12px 0 0; max-width: 26em; }
-        .app .where { font-size: 15px; margin: 10px 0 0; }
-        .app .links { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 24px 0 0; font-weight: 700; font-size: 15px; }
+        .lead-apps { display: grid; gap: 20px; }
+        .app { border-radius: 28px; overflow: hidden; color: #FFFFFF; display: flex; flex-direction: column; padding: 30px 28px 0; }
+        .app-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+        .app-head img { width: 68px; height: 68px; border-radius: 16px; flex: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4); }
+        .app h2 { font-size: 36px; line-height: 1; letter-spacing: -0.025em; margin: 0; font-weight: 780; }
+        .app .kind { margin: 6px 0 0; font-size: 15px; font-weight: 700; letter-spacing: 0.01em; }
+        .app .what { font-size: 19px; line-height: 1.45; margin: 0; max-width: 27em; }
+        .app .where { font-size: 15px; margin: 12px 0 0; }
         .app .more {
-            display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px;
-            text-decoration: none; font-weight: 750; font-size: 16px;
+            display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; min-height: 44px; margin-top: 18px; padding: 0 18px;
+            border: 2px solid rgba(255, 255, 255, 0.75); border-radius: 22px; text-decoration: none; font-weight: 700; font-size: 16px;
         }
-        .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-        .app-head img { width: 64px; height: 64px; border-radius: 15px; }
+        .app .more:hover { background: rgba(0, 0, 0, 0.14); border-color: #FFFFFF; }
+        .app :focus-visible { outline-color: #FFFFFF; }
+        .app .shot { margin: 32px auto 0; width: min(290px, 80%); }
+        .app .shot img { width: 100%; height: auto; border-radius: 22px 22px 0 0; }
+        .speak { background: var(--speak); }
+        .write { background: var(--write); }
+        .write .shot img { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22); }
 
-        .speak { background: var(--speak); color: #FFFFFF; display: grid; }
-        .speak .body { padding: 30px 28px 0; }
-        .speak .more { background: #FFC629; color: #1D1836; box-shadow: 0 5px 0 #D99300; }
-        .speak .shot { align-self: end; justify-self: center; width: min(280px, 78%); margin-top: 28px; }
-        .speak .shot img { width: 100%; height: auto; border-radius: 20px 20px 0 0; }
-        .speak :focus-visible { outline-color: #FFFFFF; }
-
-        .write { background: var(--write); color: var(--write-ink); padding: 30px 28px 32px; }
-        .write .more { background: var(--write-ink); color: var(--write); }
-
-        .other { display: grid; gap: 12px; margin: 0 0 64px; padding: 0; list-style: none; }
+        .more-apps { padding: 64px 0 72px; }
+        .more-apps h2 { font-size: 24px; letter-spacing: -0.015em; margin: 0 0 18px; }
+        .other { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
         .other li { margin: 0; }
         .row {
-            display: grid; grid-template-columns: 56px 1fr; gap: 6px 16px; align-items: center;
-            background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px;
+            display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 4px 16px; align-items: start;
+            background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px;
         }
-        .row img { width: 56px; height: 56px; border-radius: 13px; grid-row: span 2; }
-        .row h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+        .row > img { width: 56px; height: 56px; border-radius: 13px; grid-row: span 3; }
+        .row h3 { margin: 2px 0 0; font-size: 19px; letter-spacing: -0.01em; }
         .row h3 a { text-decoration: none; }
         .row h3 a:hover { text-decoration: underline; }
         .row p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+        .row .stores { margin: 12px 0 0; align-self: end; }
+        .row .stores img { height: 40px; }
 
-        footer { border-top: 1px solid var(--line); padding: 24px 0 max(32px, env(safe-area-inset-bottom)); color: var(--ink-soft); font-size: 14px; }
-        footer p { margin: 0 0 8px; max-width: 880px; }
+        footer { border-top: 1px solid var(--line); padding: 26px 0 max(32px, env(safe-area-inset-bottom)); color: var(--ink-soft); font-size: 14px; }
+        footer p { margin: 0 0 8px; max-width: 900px; }
         footer .contact { font-size: 16px; color: var(--ink); font-weight: 600; margin-bottom: 14px; }
 
-        @media (min-width: 860px) {
-            .speak { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; }
-            .speak .body { padding: 44px 0 44px 44px; align-self: center; }
-            .speak .shot { margin-top: 44px; width: 300px; }
-            .write { padding: 30px 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; }
-            .write .app-head { margin-bottom: 10px; }
-            .write .links { margin: 0; grid-column: 2; grid-row: 1 / span 3; }
-            .other { grid-template-columns: 1fr 1fr; }
+        @media (min-width: 900px) {
+            .intro { padding: 88px 0 56px; }
+            /* the two cards share their rows, so the names, the badges and the screenshots line up side by side */
+            .lead-apps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; gap: 0 24px; }
+            .app { grid-row: span 6; display: grid; grid-template-rows: subgrid; padding: 40px 40px 0; }
+            .app .more { justify-self: start; }
+            .app .shot { margin: 0; padding-top: 40px; width: 300px; justify-self: center; align-self: end; }
+            .other { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
         }
         @media (max-width: 480px) {
             .wrap { padding: 0 18px; }
-            .intro { padding: 48px 0 36px; }
-            .app h2 { font-size: 30px; }
-            .speak .body, .write { padding-left: 22px; padding-right: 22px; }
+            .intro { padding: 44px 0 32px; }
+            .app { padding: 26px 22px 0; }
+            .app h2 { font-size: 32px; }
+            .app-head img { width: 60px; height: 60px; border-radius: 14px; }
+            .app .what { font-size: 18px; }
+            .stores { gap: 12px; }
+            .stores img { height: 48px; }
+        }
+        @media (max-width: 340px) {
+            .app h2 { font-size: 28px; }
+            .app-head { gap: 12px; }
+            .app-head img { width: 52px; height: 52px; border-radius: 12px; }
+            .app .more { padding: 0 14px; font-size: 15px; }
         }
     </style>
 </head>
@@ -109,67 +145,87 @@
 <header>
     <div class="wrap">
         <a class="name" href="/">Principia Forge</a>
-        <nav aria-label="Contact"><a href="#contact">Contact</a></nav>
+        <nav aria-label="Principia Forge">
+            <a href="#apps">Apps</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </div>
 </header>
 
 <main class="wrap">
     <section class="intro" aria-labelledby="intro-title">
-        <h1 id="intro-title">Apps that respect your time.</h1>
-        <p>Principia Forge makes apps for IELTS learners: speaking and writing practice, and a band score calculator. And a focus timer for
-            everything else.</p>
+        <h1 id="intro-title">Prepare for IELTS <span class="sp">Speaking</span> and <span class="wr">Writing</span></h1>
+        <p>YouSpeak and YouWrite cover every part of the Speaking and Writing tests, with Band 9 samples to learn from. For iPhone, iPad,
+            Mac with Apple silicon, and Android™.</p>
     </section>
 
-    <section aria-labelledby="apps-title">
+    <section id="apps" aria-labelledby="apps-title">
         <h2 class="sr-only" id="apps-title">The apps</h2>
         <div class="lead-apps">
             <article class="app speak" aria-labelledby="speak-title">
-                <div class="body">
-                    <div class="app-head">
-                        <img src="/youspeak/assets/youspeak-icon-128.png" alt="" width="64" height="64">
+                <div class="app-head">
+                    <img src="/youspeak/assets/youspeak-icon-128.png" srcset="/youspeak/assets/youspeak-icon-128.png 128w, /youspeak/assets/youspeak-icon-512.png 512w" sizes="68px" alt="" width="68" height="68">
+                    <div>
                         <h2 id="speak-title">YouSpeak</h2>
+                        <p class="kind">IELTS Speaking</p>
                     </div>
-                    <p class="what">IELTS Speaking practice: Band 9 sample answers, shadowing, mock tests and games.</p>
-                    <p class="where">For iPhone, iPad and Mac with Apple silicon, and Android™ phones and tablets.</p>
-                    <p class="links">
-                        <a class="more" href="/youspeak/">See YouSpeak</a>
-                        <span>On the <a href="https://apps.apple.com/app/id6839665768">App Store</a> and
-                            <a href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltsspeaking">Google Play</a></span>
-                    </p>
                 </div>
+                <p class="what">Band 9 sample answers to hear and shadow, practice for Parts 1, 2 and 3, pronunciation, mock tests and games.</p>
+                <p class="where">For iPhone, iPad, Mac with Apple silicon, and Android phones and tablets.</p>
+                <div class="stores">
+                    <a class="get-apple" href="https://apps.apple.com/app/id6839665768"><img src="/youspeak/assets/badge-app-store.svg" alt="Download on the App Store: YouSpeak" width="156" height="52"></a>
+                    <a class="get-play" href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltsspeaking"><img src="/youspeak/assets/badge-google-play.png" alt="Get it on Google Play: YouSpeak" width="175" height="52"></a>
+                </div>
+                <a class="more" href="/youspeak/">See what’s in YouSpeak <span aria-hidden="true">→</span></a>
                 <div class="shot">
                     <img src="/assets/youspeak-frame-01-300.webp" srcset="/assets/youspeak-frame-01-300.webp 300w, /assets/youspeak-frame-01-600.webp 600w"
                          sizes="300px" width="300" height="374" fetchpriority="high"
                          alt="YouSpeak's first App Store screenshot: Know what to say in IELTS Speaking, 956 practice questions for Parts 1, 2 and 3, with a practice question from Part 1 and a cue card from Part 2.">
                 </div>
             </article>
+
             <article class="app write" aria-labelledby="write-title">
                 <div class="app-head">
-                    <img src="/ielts-writing/assets/youwrite-icon-128.png" alt="" width="64" height="64">
-                    <h2 id="write-title">YouWrite</h2>
+                    <img src="/ielts-writing/assets/youwrite-icon-128.png" srcset="/ielts-writing/assets/youwrite-icon-128.png 128w, /ielts-writing/assets/youwrite-icon-512.png 512w" sizes="68px" alt="" width="68" height="68">
+                    <div>
+                        <h2 id="write-title">YouWrite</h2>
+                        <p class="kind">IELTS Writing</p>
+                    </div>
                 </div>
-                <p class="what">IELTS Writing prep for Task 1 and Task 2.</p>
-                <p class="where">For iPhone and Android.</p>
-                <p class="links">
-                    <a class="more" href="/ielts-writing/">See YouWrite</a>
-                    <span>On the <a href="https://apps.apple.com/app/id6822849987">App Store</a> and
-                        <a href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltswriting">Google Play</a></span>
-                </p>
+                <p class="what">A complete IELTS Writing course for Task 1 and Task 2: lessons read aloud, drills that explain every answer and Band 9 sample essays.</p>
+                <p class="where">For iPhone, iPad, Mac with Apple silicon, and Android.</p>
+                <div class="stores">
+                    <a class="get-apple" href="https://apps.apple.com/app/id6822849987"><img src="/youspeak/assets/badge-app-store.svg" alt="Download on the App Store: YouWrite" width="156" height="52"></a>
+                    <a class="get-play" href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltswriting"><img src="/youspeak/assets/badge-google-play.png" alt="Get it on Google Play: YouWrite" width="175" height="52"></a>
+                </div>
+                <a class="more" href="/ielts-writing/">See what’s in YouWrite <span aria-hidden="true">→</span></a>
+                <div class="shot">
+                    <img src="/assets/youwrite-frame-01-300.webp" srcset="/assets/youwrite-frame-01-300.webp 300w, /assets/youwrite-frame-01-600.webp 600w"
+                         sizes="300px" width="300" height="374" loading="lazy"
+                         alt="From YouWrite: Your plan to Band 7+, with the first week of a study plan built around a target band and test date.">
+                </div>
             </article>
         </div>
+    </section>
 
+    <section class="more-apps" aria-labelledby="more-title">
+        <h2 id="more-title">Also from Principia Forge</h2>
         <ul class="other">
             <li class="row">
                 <img src="/assets/youscore-icon-128.png" alt="" width="56" height="56">
                 <h3><a href="/youscore/">YouScore</a></h3>
-                <p>Calculate your IELTS band, track your practice, and hit your target score. On
-                    <a href="https://play.google.com/store/apps/details?id=com.principiaforge.youscore">Google Play</a>.</p>
+                <p>Calculate your IELTS band, track your practice, and hit your target score. For Android.</p>
+                <div class="stores">
+                    <a href="https://play.google.com/store/apps/details?id=com.principiaforge.youscore"><img src="/youspeak/assets/badge-google-play.png" alt="Get it on Google Play: YouScore" width="135" height="40"></a>
+                </div>
             </li>
             <li class="row">
                 <img src="/assets/youplan-icon-128.png" alt="" width="56" height="56">
                 <h3><a href="/maqsad/">YouPlan</a></h3>
-                <p>Focus timer, tasks and productivity. On
-                    <a href="https://play.google.com/store/apps/details?id=com.principiaforge.maqsad">Google Play</a>.</p>
+                <p>Focus timer, tasks and productivity. For Android.</p>
+                <div class="stores">
+                    <a href="https://play.google.com/store/apps/details?id=com.principiaforge.maqsad"><img src="/youspeak/assets/badge-google-play.png" alt="Get it on Google Play: YouPlan" width="135" height="40"></a>
+                </div>
             </li>
         </ul>
     </section>
