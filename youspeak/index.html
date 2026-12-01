@@ -20,6 +20,19 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Know what to say and how to say it: YouSpeak's capybara and otter on a green background, between cards from the app.">
     <meta name="twitter:card" content="summary_large_image">
+    <script>
+        // The visitor's store, set before the first paint so no badge flashes (site.css › the visitor's store): a phone or tablet
+        // sees its own store's badge, a computer both (a Mac too: a Mac with Apple silicon runs the iPad app). An iPad's Safari sends
+        // a Mac's user agent and a large Android tablet's Chrome a Linux one; a touch screen tells them apart. The same script as the
+        // home page and /ielts-writing/.
+        (function (root, ua) {
+            var touch = navigator.maxTouchPoints > 1;
+            var store = /Android/i.test(ua) || (/\bLinux\b/.test(ua) && touch) ? 'play'
+                : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch) ? 'apple'
+                : !/Macintosh|Mobi/.test(ua) ? 'computer' : '';
+            if (store) root.className += ' store-' + store;
+        })(document.documentElement, navigator.userAgent);
+    </script>
     <link rel="preload" href="assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -62,9 +75,9 @@
                     <a id="badge-play" href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltsspeaking"><img src="assets/badge-google-play.png" alt="Get it on Google Play" width="175" height="52"></a>
                 </div>
                 <p class="platforms">For iPhone, iPad and Mac with Apple silicon, and Android™ phones and tablets.
-                    <span id="also-apple" class="hidden">Also available on the <a href="https://apps.apple.com/app/id6839665768">App Store</a> for iPhone, iPad and Mac with Apple silicon.</span>
-                    <span id="also-play" class="hidden">Also available on <a href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltsspeaking">Google Play</a> for Android phones and tablets.</span>
-                    <span id="desktop" class="hidden">On a computer? Open this page on your phone to get the app.</span></p>
+                    <span id="also-apple" class="also">Also available on the <a href="https://apps.apple.com/app/id6839665768">App Store</a> for iPhone, iPad and Mac with Apple silicon.</span>
+                    <span id="also-play" class="also">Also available on <a href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltsspeaking">Google Play</a> for Android phones and tablets.</span>
+                    <span id="desktop" class="also">On a computer? Open this page on your phone to get the app.</span></p>
             </div>
             <figure class="hero-video">
                 <div class="frame">
@@ -403,6 +416,12 @@
             <h2 id="closing-title">Walk in ready on <mark>test day</mark></h2>
             <p>YouSpeak is available on the <a href="https://apps.apple.com/app/id6839665768">App Store</a> for iPhone, iPad and Mac with Apple silicon, and on
                 <a href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltsspeaking">Google Play</a> for Android phones and tablets.</p>
+            <!-- one key, to the visitor's own store; on a computer, to the badges at the top -->
+            <div class="keys">
+                <a class="key primary to-apple" href="https://apps.apple.com/app/id6839665768">Get YouSpeak</a>
+                <a class="key primary to-play" href="https://play.google.com/store/apps/details?id=com.principiaforge.ieltsspeaking">Get YouSpeak</a>
+                <a class="key primary to-badges" href="#download">Get YouSpeak</a>
+            </div>
         </div>
     </section>
 </main>

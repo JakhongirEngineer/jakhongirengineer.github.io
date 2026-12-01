@@ -1,27 +1,12 @@
-// YouSpeak's landing page. Nothing is stored and nothing is sent: the stores' links, a shared Daily's link, the preview's
-// pause key, and two demos that play the app's own audio from this site (a Band 9 answer with its words lit as they're
-// spoken, P4 › The player; the Sound Lab's sheep / ship, P9 › The Sound Lab).
+// YouSpeak's landing page. Nothing is stored and nothing is sent: a shared Daily's link, the preview's pause key, and two
+// demos that play the app's own audio from this site (a Band 9 answer with its words lit as they're spoken, P4 › The player;
+// the Sound Lab's sheep / ship, P9 › The Sound Lab). The visitor's store badges are the page's own: a script in its head picks
+// them before the first paint (site.css › the visitor's store).
 (function () {
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
-    var ua = navigator.userAgent;
-    var android = /Android/i.test(ua);
-    // an iPad's Safari sends a Mac's user agent; a touch screen tells them apart
-    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    var mac = !ios && /Macintosh/.test(ua);
+    var android = document.documentElement.classList.contains('store-play');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    // ---- the visitor's store: one badge on a phone or tablet, both on a computer (the App Store's first, Apple's rule); a Mac
-    // with Apple silicon runs the iPad app, so a Mac gets no "open this on your phone" line ----
-    if (android) {
-        $('badge-apple').classList.add('hidden');
-        $('also-apple').classList.remove('hidden');
-    } else if (ios) {
-        $('badge-play').classList.add('hidden');
-        $('also-play').classList.remove('hidden');
-    } else if (!mac && !/Mobi/.test(ua)) {
-        $('desktop').classList.remove('hidden');
-    }
 
     // ---- a shared Daily's link (P10 › The link; the app's rules: ShareLink.kt) ----
     (function () {

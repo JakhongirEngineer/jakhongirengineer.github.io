@@ -186,6 +186,12 @@ section { scroll-margin-top: 8px; }
 .badges img { height: 52px; width: auto; }
 .platforms { font: 700 15px/22px var(--text); margin: 0; max-width: 34em; }
 .platforms span { display: block; margin-top: 6px; }
+/* the visitor's store (the head's script sets it before the first paint): a phone or tablet sees its own store's badge, a line for
+   the other store and a closing key to its own; a computer sees both badges, and the closing key goes to them. With no script, both. */
+.platforms .also, .to-apple, .to-play { display: none; }
+.store-play #badge-apple, .store-apple #badge-play, .store-apple .to-badges, .store-play .to-badges { display: none; }
+.store-play #also-apple, .store-apple #also-play, .store-computer #desktop { display: block; }
+.store-apple .to-apple, .store-play .to-play { display: inline-flex; }
 .hero a { color: #FFFFFF; }
 .parts-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0 32px; }
 .parts-top .section-head { flex: 1 1 520px; }
@@ -342,6 +348,8 @@ section { scroll-margin-top: 8px; }
 .closing { background: var(--part1); color: #FFFFFF; padding: 64px 0; text-align: center; }
 .closing h2 { margin-bottom: 12px; }
 .closing p { font: 700 19px/28px var(--text); max-width: 36em; margin: 0 auto; }
+.closing .keys { justify-content: center; margin: 28px 0 6px; }
+.closing .key { min-width: 220px; }
 .closing a { color: #FFFFFF; }
 
 @media (min-width: 640px) {
