@@ -1,6 +1,6 @@
 // apps.js — the Principia Forge "You*" family cross-promo (post-launch). ONE registry
 // powers three surfaces: the #/apps page, a Home teaser strip, and contextual callouts
-// on #/ielts (YouWrite + YouScore) and #/method (YouPlan). Emoji monograms only — 0 KB,
+// on #/ielts (YouWrite) and #/method (YouPlan). Emoji monograms only — 0 KB,
 // no image fetch, on-brand with the site's emoji-forward look. Play links open in a new
 // tab and are UTM-tagged so the owner can attribute installs in Play Console; this is
 // store-referral attribution, NOT on-site tracking (the learner's privacy is untouched).
@@ -24,11 +24,6 @@ export const APPS = [
     taglineEn: "IELTS Writing — full course, games, smart review",
     url: "https://play.google.com/store/apps/details?id=com.principiaforge.ieltswriting",
     tags: ["ielts", "writing"] },
-  { id: "youscore", name: "YouScore", emoji: "📊",
-    taglineUz: "IELTS ball kalkulyatori va natija kuzatuvi",
-    taglineEn: "IELTS score calculator & progress tracker",
-    url: "https://play.google.com/store/apps/details?id=com.principiaforge.youscore",
-    tags: ["ielts", "score"] },
   { id: "youplan", name: "YouPlan", emoji: "⏱️",
     taglineUz: "Pomodoro, odatlar va mahsuldorlik",
     taglineEn: "Pomodoro, habits & productivity",

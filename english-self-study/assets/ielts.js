@@ -96,9 +96,9 @@ export async function renderIelts(main, seq, alive) {
   // Interview-Skills bridge (02 §5).
   sec.append(callout("bridge", "🗣️", "ielts.bridgeTitle", "ielts.bridgeBody"));
 
-  // Sibling apps for the IELTS skills this site doesn't cover — Writing (YouWrite) and
-  // band calc/tracking (YouScore). Relevance-first cross-promo (helpful, not an ad).
-  sec.append(appsBlock(["youwrite", "youscore"], { heading: t("apps.ieltsTitle"), lead: t("apps.ieltsBody") }));
+  // The sibling app for the IELTS skill this site doesn't cover: Writing (YouWrite).
+  // Relevance-first cross-promo (helpful, not an ad).
+  sec.append(appsBlock(["youwrite"], { heading: t("apps.ieltsTitle"), lead: t("apps.ieltsBody") }));
 
   // CEFR badges note + coverage-grid link.
   sec.append(el("p", { class: "doc__p" }, t("ielts.badgesNote")));
