@@ -15,6 +15,19 @@
             "comment": "The same link without its trailing slash."
           }
         ]
+      },
+      {
+        "appIDs": ["PYLTM6H5H7.com.principiaforge.universalremotecontroller"],
+        "components": [
+          {
+            "/": "/tv/add",
+            "comment": "Knopp: a shared TV's link, /tv/add#<device>, the device in the fragment, which never reaches this site. Only this path: nothing else under /tv/."
+          },
+          {
+            "/": "/tv/add/",
+            "comment": "The same link with a trailing slash."
+          }
+        ]
       }
     ]
   }
