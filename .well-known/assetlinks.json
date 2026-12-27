@@ -20,6 +20,9 @@
       "namespace": "android_app",
       "package_name": "com.principiaforge.universalremotecontroller",
       "sha256_cert_fingerprints": [
+        "84:4A:E6:94:39:C1:B4:C8:CB:02:B3:85:BA:A6:8E:F1:F9:0A:E6:12:77:65:E3:C3:F4:42:02:72:70:4D:03:2D",
+        "67:0E:51:EF:A5:0E:C4:7B:84:7C:1C:2B:5D:40:B0:09:A4:79:55:B5:91:49:08:99:7E:71:95:F4:6B:AE:10:FC",
+        "31:47:F5:6E:7E:25:32:8F:D3:22:66:38:32:5C:46:39:F3:D6:AA:E9:C3:60:87:B5:2D:9E:A9:7C:C3:10:2C:89",
         "A1:21:8B:E6:2D:96:D0:27:0C:CD:4E:97:A1:D5:17:FA:73:32:1E:5A:60:A6:BC:6C:65:70:A0:1C:8C:92:C4:2B"
       ]
     }
