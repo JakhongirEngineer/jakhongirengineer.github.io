@@ -1,0 +1,224 @@
+/* The one place for the colours: change them here alone (Afterglow's, once M3.5 has settled them). SitePagesTest holds their contrast. */
+:root {
+  color-scheme: light dark;
+  --ground: #fafbfa;
+  --ink: #111514;
+  --quiet: #4a5452;
+  --line: #d5dcda;
+  --accent: #0a5d60;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0c0f0e;
+    --ink: #f0f4f3;
+    --quiet: #adb8b5;
+    --line: #2b3331;
+    --accent: #82d6d3;
+  }
+}
+
+/* Sizes are in rem and the sides are logical, so the pages follow a reader's text size and turn round by themselves for a right-to-left language. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+header,
+main,
+footer {
+  max-inline-size: 42rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.name {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a,
+nav [aria-current] {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+nav [aria-current] {
+  color: var(--quiet);
+}
+
+main {
+  padding-block: 1.5rem 3rem;
+}
+
+h1 {
+  margin-block: 0 1rem;
+  font-size: clamp(1.75rem, 1.25rem + 2.5vw, 3rem);
+  hyphens: auto;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin-block: 3rem 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h3 {
+  margin-block: 2rem 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+p,
+ul,
+ol,
+dl {
+  margin-block: 0 1rem;
+}
+
+ul,
+ol {
+  padding-inline-start: 1.5rem;
+}
+
+li {
+  margin-block-end: 0.5rem;
+}
+
+li::marker {
+  color: var(--accent);
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin-block: 0 1rem;
+  margin-inline: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 0.1875rem solid var(--accent);
+  outline-offset: 0.1875rem;
+  border-radius: 0.125rem;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.quiet,
+footer {
+  color: var(--quiet);
+}
+
+.makers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.makers li {
+  margin: 0;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.stores li {
+  margin: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* A place still to be filled in or checked before the pages go up: outlined, so none can be missed (the site's README.md). */
+[data-place] {
+  outline: 0.125rem dashed var(--accent);
+  outline-offset: 0.125rem;
+}
+
+section[lang] {
+  margin-block-end: 3rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 0.0625rem solid var(--line);
+}
+
+footer {
+  padding-block: 1.5rem 3rem;
+  border-block-start: 0.0625rem solid var(--line);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin-block: 0.75rem 0;
+}

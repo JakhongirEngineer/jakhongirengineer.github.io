@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Support: Knopp</title>
+<meta name="description" content="What to do when Knopp doesn’t find your TV, can’t turn it on, or the volume does nothing.">
+<link rel="canonical" href="https://principiaforge.com/tv-remote/support.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+<a class="name" href="./">Knopp</a>
+</header>
+
+<main>
+<h1>Questions and answers</h1>
+
+<h2 id="found">Knopp doesn’t find my TV</h2>
+<ol>
+<li>Is the TV on? Turn it on with its own button and wait until you see a picture.</li>
+<li>Is the TV on your Wi‑Fi? Look in its network settings. If your router has a 5 GHz and a 2.4 GHz network, use the same one for the TV and the phone.</li>
+<li>Is a VPN on? Turn it off while you use the remote.</li>
+<li>Is it a guest network? Those often keep devices apart. Use your home’s main Wi‑Fi for both.</li>
+<li>Does your phone let Knopp use the local network? See the answers for <a href="#iphone">iPhone</a> and <a href="#android">Android 17</a>.</li>
+</ol>
+<p>Still nothing? In Knopp, choose “Type your TV’s address”. The TV shows it in its network settings. It looks like 192.168.1.20.</p>
+<p>Some TVs don’t let phone apps control them at all. Which makers Knopp works with is on the <a href="./#works-with">first page</a>.</p>
+
+<h2 id="wifi">It says my phone isn’t on the same Wi‑Fi as the TV</h2>
+<p>Your phone and your TV have to be on the same home network. Join the Wi‑Fi your TV uses. Mobile data can’t reach the TV. If the TV is on a cable, that is fine, as long as the cable goes to the same router.</p>
+<p>Away from home, Knopp sends nothing to your TV. It connects again when you are back.</p>
+
+<h2 id="iphone">On an iPhone it says it needs permission to find devices</h2>
+<p>The iPhone asks once whether Knopp may find devices on your local network. Without a yes, Knopp can’t see your TV. To change your answer:</p>
+<ol>
+<li>Open the iPhone’s Settings, then “Privacy &amp; Security”, then “Local Network”.</li>
+<li>Turn on Knopp.</li>
+<li>Go back to Knopp. It sees the change by itself.</li>
+</ol>
+
+<h2 id="android">On Android 17 it can’t see my TV</h2>
+<p>Android 17 has a switch for this, called “Nearby devices”. It means your TV. If it is off, Knopp can’t reach your Wi‑Fi. To turn it on:</p>
+<ol>
+<li>Open Knopp’s page in your phone’s settings, then “Permissions”.</li>
+<li>Open “Nearby devices” and choose “Allow”.</li>
+<li>Go back to Knopp.</li>
+</ol>
+<p>On earlier versions of Android there is nothing to allow for this.</p>
+
+<h2 id="on">The TV doesn’t turn on</h2>
+<p>To be turned on by a phone, a TV has to keep listening to the network while it is off. That is usually a setting on the TV.</p>
+<ol>
+<li>In Knopp, open your TV’s page and choose “Power-on setup”. It shows the setting to look for on your TV.</li>
+<li>Turn the setting on, then choose “Test power-on now”.</li>
+<li>If Knopp asks for the TV’s MAC address, look in the TV’s network settings and type it. If the TV is on a cable, type the address of the wired connection.</li>
+</ol>
+<p>Some TVs stop listening a few minutes after they go off. The longer test in “Power-on setup” shows whether yours does. If it does, turn it on with its own button or remote. An Android phone that can send infrared may turn it on too.</p>
+<p>By Bluetooth, Knopp can turn a TV off, but usually not on.</p>
+
+<h2 id="volume">The volume does nothing</h2>
+<ul>
+<li>Does the sound come from a soundbar or a receiver? Then the TV’s volume may change nothing. In Knopp, open your TV’s page, then “Sound”, and choose where the volume goes. The soundbar has to be one that Knopp can control too.</li>
+<li>Do you press the buttons on the side of an iPhone? The iPhone keeps those to itself. Use the volume keys in Knopp, or put them on your Lock Screen.</li>
+<li>Do you press them on an Android phone? They change the TV’s volume only while the remote is open. Check that “Phone volume buttons” is on in Knopp’s settings, under “Remote”.</li>
+</ul>
+
+<h2 id="identity">It says “This TV’s identity changed”</h2>
+<p>When you paired, Knopp remembered how your TV proves that it is your TV. Now something at its address proves itself differently. The TV may have been reset or repaired, or another device now has its address. Knopp sends nothing to it until you decide.</p>
+<p>If you know the reason, or see that it is your TV, choose “Pair again”. If you don’t, first check which device it is.</p>
+
+<h2 id="forgot">It says my TV forgot this phone</h2>
+<p>That happens when the TV was reset, or when someone removed this phone from its list. Choose “Pair again” and answer what the TV shows.</p>
+
+<h2 id="blocks">It says my TV blocks phone apps</h2>
+<p>Your TV has a setting that keeps phone apps out. Choose “Show me the setting” in Knopp and change it on the TV. You need a remote for this just once. Any remote that works with your TV will do, even a borrowed one.</p>
+
+<h2 id="missing">A key or a feature is missing</h2>
+<p>Knopp hides what your TV can’t do. Two TVs can have different remotes in it for that reason.</p>
+
+<h2 id="write">Write to us</h2>
+<p>Write to <!--email_off--><a href="mailto:principiaforge@gmail.com">principiaforge@gmail.com</a><!--/email_off-->. Say which TV and which phone you have, and what you see.</p>
+<p>A report helps. In Knopp, open Settings, “Advanced”, “Diagnostics”. When the test ends, choose “Copy report” and paste it into your message. It leaves out addresses, names and keys. You can read it before you send it.</p>
+</main>
+
+<footer>
+<nav aria-label="Pages">
+<ul>
+<li><a href="./">Knopp</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="terms.html">Terms of use</a></li>
+</ul>
+</nav>
+<p>© 2026 PrincipiaForge, Tashkent, Uzbekistan</p>
+<p>Android is a trademark of Google LLC.</p>
+</footer>
+</body>
+</html>
