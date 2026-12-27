@@ -20,12 +20,20 @@
         "appIDs": ["PYLTM6H5H7.com.principiaforge.universalremotecontroller"],
         "components": [
           {
+            "/": "/tv-remote/add",
+            "comment": "Knopp: a shared TV's link, /tv-remote/add#<device>, the device in the fragment, which never reaches this site. Only this path: the other pages under /tv-remote/ are the browser's."
+          },
+          {
+            "/": "/tv-remote/add/",
+            "comment": "The same link with a trailing slash."
+          },
+          {
             "/": "/tv/add",
-            "comment": "Knopp: a shared TV's link, /tv/add#<device>, the device in the fragment, which never reaches this site. Only this path: nothing else under /tv/."
+            "comment": "The link's first path, before the first release. Goes once no phone has a build that makes it."
           },
           {
             "/": "/tv/add/",
-            "comment": "The same link with a trailing slash."
+            "comment": "The same with a trailing slash."
           }
         ]
       }
